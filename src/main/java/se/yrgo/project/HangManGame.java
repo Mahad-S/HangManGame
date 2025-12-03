@@ -54,6 +54,9 @@ public class HangManGame {
 
         try (Scanner input = new Scanner(System.in)) {
             String name = input.nextLine().trim();
+            if(name.equals("0")){
+                System.exit(0);
+            }
             Player player = new Player(name,10);
 
             List<Character> wordList = getWordList();
@@ -70,6 +73,9 @@ public class HangManGame {
                 displayWord(wordList, guessedLetters);
                 System.out.print("Take a guess: ");
                 char guess = input.next().toLowerCase().charAt(0);
+                if(guess == '0'){
+                    break;
+                }
 
                 if (player.guess(guess)) {
                     if (wordList.contains(guess)) {
@@ -87,9 +93,9 @@ public class HangManGame {
             }
 
             if (isWordSolved(wordList, guessedLetters)) {
-                System.out.println("Du vann!");
+                System.out.println("You won!");
             } else {
-                System.out.println("Game over! Ordet var: " + wordList);
+                System.out.println("Game over! The word was: " + wordList);
             }
         }
     }
