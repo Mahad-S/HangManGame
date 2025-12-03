@@ -76,11 +76,14 @@ public class HangManGame {
                         System.out.println("Correct!");
                     } else {
                         System.out.println("Wrong!");
-                        player.wrongGuess();
+                        player.wrongGuess(guess);
                     }
                 } else {
                     System.out.println("You already guessed that letter!");
                 }
+                System.out.println("Your wrong guesses: " + player.getWrongGuesses());
+
+
             }
 
             if (isWordSolved(wordList, guessedLetters)) {

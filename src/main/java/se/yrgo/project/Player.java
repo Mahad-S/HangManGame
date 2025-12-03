@@ -8,6 +8,8 @@ public class Player {
     private int lives;
     private Set<Character> guesses;
     private int score;
+    private Set<Character> wrongGuesses = new HashSet<>();
+
 
     public Player(String name, int lives) {
         this.name = name;
@@ -30,9 +32,16 @@ public class Player {
     public int totalGuesses() {
         return guesses.size();
     }
-    public void wrongGuess() {
+    public void wrongGuess(Character letter) {
+        letter = Character.toLowerCase(letter);
         lives--;
+        wrongGuesses.add(letter);
     }
+
+    public Set<Character> getWrongGuesses() {
+        return wrongGuesses;
+    }
+
     public void correctGuess() {
         score++;
     }
@@ -50,4 +59,6 @@ public class Player {
     public boolean isGameOver() {
         return lives == 0;
     }
-}
+
+    }
+

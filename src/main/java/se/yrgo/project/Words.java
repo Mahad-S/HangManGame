@@ -26,9 +26,9 @@ public class Words {
     }
 
     public List<Character> wordToLetters(String word) {
-
+        wordAsLetters.clear();
         for (int i = 0; i < word.length(); i++) {
-            wordAsLetters.add(word.charAt(i));
+            wordAsLetters.add(Character.toLowerCase(word.charAt(i)));
         }
         return wordAsLetters;
     }
