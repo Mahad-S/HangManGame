@@ -4,8 +4,15 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 
+/**
+ * HangManGame, a classic fun game.
+ * It handles word selection, user guesses, displaying the word progress, and tracking wrong guesses.
+ */
 public class HangManGame {
 
+    /**
+     * Prints a welcome message and game rules.
+     */
     public void welcome() {
         System.out.println("Welcome to the Hangman Game!\n");
         System.out.println("----------------------------------------");
@@ -22,6 +29,12 @@ public class HangManGame {
         System.out.println("GOOD LUCK!");
     }
 
+    /**
+     * Displays the word on the console with guessed letters revealed and underscores for unguessed letters.
+     *
+     * @param wordList the word as a list of characters.
+     * @param guessedLetters the letters the player has guessed so far.
+     */
     public void displayWord(List<Character> wordList, Set<Character> guessedLetters) {
         for (Character c : wordList) {
             if (guessedLetters.contains(Character.toLowerCase(c))) {
@@ -33,7 +46,14 @@ public class HangManGame {
         System.out.println();
     }
 
-    private boolean isWordSolved(List<Character> word, Set<Character> guesses) {
+    /**
+     * Checks if the word has been completely guessed.
+     *
+     * @param word the word as a list of characters.
+     * @param guesses the letters the player has guessed.
+     * @return true if all letters in the word have been guessed, false otherwise.
+     */
+    public boolean isWordSolved(List<Character> word, Set<Character> guesses) {
         for (char c : word) {
             if (!guesses.contains(Character.toLowerCase(c))) {
                 return false;
@@ -42,6 +62,11 @@ public class HangManGame {
         return true;
     }
 
+    /**
+     * Selects a word from a premade list and converts it into a list of characters.
+     *
+     * @return the chosen word as a list of characters.
+     */
     public List<Character> getWordList() {
         List<String> wordList = List.of("Java");
         Words word = new Words(wordList);
@@ -49,6 +74,10 @@ public class HangManGame {
         return word.wordToLetters(chosenWord);
     }
 
+    /**
+     * Starts the Hangman game, interacting with the player until the game ends or the player exits.
+     * Handles input, checking guesses, and displaying game progress and results.
+     */
     public void startGame() {
         System.out.print("Please insert your name: ");
 
@@ -79,24 +108,26 @@ public class HangManGame {
 
                 if (player.guess(guess)) {
                     if (wordList.contains(guess)) {
-                        System.out.println("Correct!");
+                        System.out.println("Correct!\n");
                     } else {
-                        System.out.println("Wrong!");
+                        System.out.println("Wrong!\n");
                         player.wrongGuess(guess);
                     }
                 } else {
                     System.out.println("You already guessed that letter!");
                 }
                 System.out.println("Your wrong guesses: " + player.getWrongGuesses());
-
-
+                System.out.println("\n");
             }
 
             if (isWordSolved(wordList, guessedLetters)) {
-                System.out.println("You won!");
+                System.out.println("YOU WON!");
             } else {
-                System.out.println("Game over! The word was: " + wordList);
+                System.out.println("\nGAME OVER! The word was: " + wordList);
+                System.out.println("\n");
             }
+
+            System.out.println("You guessed wrong [" + player.getWrongGuesses().size() + "] times!");
         }
     }
 
